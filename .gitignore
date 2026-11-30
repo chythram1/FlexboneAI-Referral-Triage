@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+cache/
+.env
+.DS_Store
+# challenge materials kept locally, not published
+/Referral_Triage_Project.pdf
+/README_TEMPLATE.md
+/packet_0*.pdf
+notes/
+# packets uploaded through the app could be real patient faxes; only the six sample packets are published
+/packets/*
+!/packets/packet_0*.pdf
+# reference screenshots used while designing the UI
+/maxresdefault.jpg
+/Image *.png
+# public evaluation datasets, downloaded at run time and never committed
+eval/data/

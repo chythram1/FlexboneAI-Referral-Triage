@@ -1,0 +1,1076 @@
+{
+  "negex": {
+    "dataset": "chapmanbe/negex rsAnnotations-1-120-random.txt",
+    "rows": 2376,
+    "used": 2365,
+    "skipped_condition_not_found": 11,
+    "label_counts": {
+      "Negated": 491,
+      "Affirmed": 1885
+    },
+    "negation_ours": {
+      "precision": 0.925,
+      "recall": 0.955,
+      "f1": 0.94,
+      "tp": 469,
+      "fp": 38,
+      "fn": 22,
+      "tn": 1836,
+      "specificity": 0.98,
+      "accuracy": 0.975
+    },
+    "negation_negex_reference": {
+      "precision": 0.951,
+      "recall": 0.912,
+      "f1": 0.931,
+      "tp": 448,
+      "fp": 23,
+      "fn": 43,
+      "tn": 1851,
+      "specificity": 0.988,
+      "accuracy": 0.972
+    },
+    "possible_rows": {
+      "ours": {},
+      "negex": {}
+    },
+    "experiencer_other_ours": {
+      "precision": 0.667,
+      "recall": 0.333,
+      "f1": 0.444,
+      "tp": 2,
+      "fp": 1,
+      "fn": 4,
+      "tn": 2358,
+      "specificity": 1.0,
+      "accuracy": 0.998
+    },
+    "temporality_labels_and_conditional_fires": {
+      "fires": 47,
+      "Recent": 2052,
+      "Historical": 257,
+      "Not particular": 56
+    },
+    "experiencer_counts": {
+      "Patient": 2370,
+      "Family member": 4,
+      "Other": 2
+    },
+    "negation_errors_sample": [
+      {
+        "condition": "Internal and external hemorrhoids",
+        "sentence": "<<PROCEDUREIMAGES>>    COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS(ES):  1) INTERNAL AND EXTERNAL HEMORRHOIDS  2) Normal terminal ileum    3) Normal colonoscopy  4) No additional lesions  5) Normal colonoscopy otherwise    PLAN:  1) Continue surveillance  2) Yearly hemoccult  3) Yearly rectal ex",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "Pedunculated polyp in the mid transverse colon",
+        "sentence": "COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS(ES):  1) PEDUNCULATED POLYP IN THE MID TRANSVERSE COLON    2) Diverticuli, scattered in the left colon    3)E xternal  Hemorrhoids      PLAN:  1) Follow-up: as scheduled referring MD  2) Await biopsy results    REPEAT EXAM:  Colonoscopy in 5 - 10 year(",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "BRONCHIOLITIS OBLITERANS",
+        "sentence": "NO SMALL AIRWAYS PRESENT  TO EVALUATION BRONCHIOLITIS OBLITERANS.",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "BK virus",
+        "sentence": "S_O_H  Counters Report Type Record Type Subgroup Classifier  208,IChweBxS3Zjh SP SP   E_O_H  [Report de-identified (Safe-harbor compliant) by De-ID v.6.14.02]      PROCEDURES  BK Virus Urine (PH)  Interpretation  Urine: Quantitative PCR testing for BK VIRUS is NEGATIVE.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "Post-menopausal",
+        "sentence": "S_O_H  Counters Report Type Record Type Subgroup Classifier  210,2O7O4UtVzA6N SP SP   E_O_H  [Report de-identified (Safe-harbor compliant) by De-ID v.6.14.02]      CLINICAL HISTORY:  Date of last Menstrual Period:  {Not Entered}  Menstrual History:  POST-MENOPAUSAL    Other Clinical Conditions:  Rou",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "BK virus",
+        "sentence": "S_O_H  Counters Report Type Record Type Subgroup Classifier  207,ky8CWB3WWPyP SP SP   E_O_H  [Report de-identified (Safe-harbor compliant) by De-ID v.6.14.02]      PROCEDURES  BK Virus Plasma (PH)  Interpretation  Plasma:  Quantitative PCR testing for BK VIRUS is NEGATIVE.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "sessile polyp in the transverse colon",
+        "sentence": "<<PROCEDUREIMAGES>>    COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS(ES):  1) 5mm SESSILE POLYP IN THE TRANSVERSE COLON    2) 5mm Sessile polyp in the descending colon  3) 6mm Sessile polyp in the rectum  4) Hemorrhoids  5) Otherwise normal exam    PLAN:  1) Await biopsy results    REPEAT EXAM:  C",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "Normal esophagus",
+        "sentence": "<<PROCEDUREIMAGES>>    COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS:  1) NORMAL ESOPHAGUS    2) Retained food in thegastric remnant  3) Patent Billroth II anastomosis  4) s/p 10 French NJ tube placement in efferent limb    PLAN:  1) Follow NJ tube order set for feeding  2) No meds through J port ",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "Trace varices in the distal esophagus",
+        "sentence": "<<PROCEDUREIMAGES>>    COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS:  1) TRACE VARICES IN THE DISTAL ESOPHAGUS    2) Portal hypertensive gastropathy throughout the stomach    3) Angiodysplasia (spider angioma) in the bulb of duodenum  4) Normal D1/D2    PLAN:  1) **INSTITUTION for Liver Disease w",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "Diverticula in the left colon",
+        "sentence": "<<PROCEDUREIMAGES>>    COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS(ES):  1) DIVERTICULA IN THE LEFT COLON    2) Otherwise normal exam    PLAN:  1) Follow-up: as scheduled referring MD  2) Fiber rich diet    REPEAT EXAM:  Colonoscopy in 5 year(s).",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "Normal esophagus",
+        "sentence": "<<PROCEDUREIMAGES>>    COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS:  1) NORMAL ESOPHAGUS    2) Normal stomach    3) Duodenitis in the bulb of duodenum      PLAN:  1) **INSTITUTION for Liver Disease  2) await biopsy results    REPEAT EXAM:  No    __________________________________  **NAME[YYY ZZZ",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "significant coronary artery disease",
+        "sentence": "This is a negative   stress EKG/echocardiographic test for ischemia, therefore, there is a   low suspicion for SIGNIFICANT CORONARY ARTERY DISEASE.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "Chest Pain",
+        "sentence": "S_O_H  Counters Report Type Record Type Subgroup Classifier  59,daDE/5sV6EoL ECHO ECHO   E_O_H  [Report de-identified (Safe-harbor compliant) by De-ID v.6.14.02]      **INSTITUTION - **INSTITUTION Echocardiography Lab            Echocardiographic Report                            An Intersocietal Co",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "necrotizing pancreatitis",
+        "sentence": "We do not know the exact etiology of her   NECROTIZING PANCREATITIS, although she does need a cholecystectomy in the   near future.",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "Severe Esophagitis",
+        "sentence": "<<PROCEDUREIMAGES>>    COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS:  1) SEVERE ESOPHAGITIS s/p biopsy  2) Large Hiatal hernia  3) Gastritis in the antrum s/p biopsy  4) Normal duodenum      PLAN:  1) Follow-up: as scheduled referring MD  2) Await biopsy results  3) Follow-up of helicobacter pylo",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "healed fractures",
+        "sentence": "No residua of HEALED FRACTURES can be seen  otherwise.",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "lightheadedness",
+        "sentence": "He denies any   antecedent palpitations, shortness of breath, chest pain, headache, or   LIGHTHEADEDNESS.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "paraesthesias",
+        "sentence": "The patient denied any headache,   neck pain, weakness, numbness or PARAESTHESIAS.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "bleeding",
+        "sentence": "GI  ROS is -ve for change in bowel habit, BLEEDING (occult nor overt), change in  weight, anemia or any \"alarm\" symptom or sign.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "vomiting",
+        "sentence": "His nausea and VOMITING resolved.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "Diverticulosis in the sigmoid colon",
+        "sentence": "<<PROCEDUREIMAGES>>    COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS(ES):  1) DIVERTICULOSIS IN THE SIGMOID COLON  2) Normal colonoscopy    PLAN:  1) Fiber rich diet  2) Follow-up: as scheduled referring MD    REPEAT EXAM:  Colonoscopy in 10 year(s).",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "headache",
+        "sentence": "He denies any   antecedent palpitations, shortness of breath, chest pain, HEADACHE, or   lightheadedness.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "allergies",
+        "sentence": "ALLERGIES:  He has no known ALLERGIES.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "Partial small bowel obstruction",
+        "sentence": "PARTIAL SMALL BOWEL OBSTRUCTION, resolved.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "Syncope",
+        "sentence": "S_O_H  Counters Report Type Record Type Subgroup Classifier  47,oTDCcOjI2m16 ECHO ECHO   E_O_H  [Report de-identified (Safe-harbor compliant) by De-ID v.6.14.02]      **INSTITUTION - **INSTITUTION Echocardiography Lab            Echocardiographic Report                            An Intersocietal Co",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "Duodenitis in the bulb of duodenum",
+        "sentence": "<<PROCEDUREIMAGES>>    COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS:  1) Normal esophagus    2) Normal stomach    3) DUODENITIS IN THE BULB OF DUODENUM      PLAN:  1) **INSTITUTION for Liver Disease  2) await biopsy results    REPEAT EXAM:  No    __________________________________  **NAME[YYY ZZZ",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "Colitis in the sigmoid colon",
+        "sentence": "COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS(ES):  1) COLITIS IN THE SIGMOID COLON  2) No additional lesions    PLAN:  1) Await biopsy results    REPEAT EXAM:  Colonoscopy in 10 year(s).",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "Hiatal hernia",
+        "sentence": "<<PROCEDUREIMAGES>>    COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS:  1) Normal esophagus  2) HIATAL HERNIA    3) Erosions, multiple in the antrum  4) Normal duodenum    5) No additional lesions    PLAN:  1) Await biopsy results  2) **INSTITUTION as scheduled    REPEAT EXAM:  No    ______________",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "Diverticulosis/sigmoid colon",
+        "sentence": "COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS(ES):  1) Normal colonoscopy  2) DIVERTICULOSIS/SIGMOID COLON    PLAN:  1) Follow-up: as scheduled referring MD  2) High fiber diet    REPEAT EXAM:  Colonoscopy in 10 year(s).",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "left-sided weakness",
+        "sentence": "He did have some LEFT-SIDED WEAKNESS although that   seemed to have resolved by the time he had reached the Emergency Department.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "Tobacco",
+        "sentence": "SOCIAL HISTORY:   TOBACCO: Quit smoking in 1958.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "Erosions, multiple in the antrum",
+        "sentence": "<<PROCEDUREIMAGES>>    COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS:  1) Normal esophagus  2) Hiatal hernia    3) EROSIONS, MULTIPLE IN THE ANTRUM  4) Normal duodenum    5) No additional lesions    PLAN:  1) Await biopsy results  2) **INSTITUTION as scheduled    REPEAT EXAM:  No    ______________",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "wall  motion abnormalities",
+        "sentence": "09) There were no stress induced chest pain, ischemic EKG changes or WALL  MOTION ABNORMALITIES at a relatively low level of stress.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "nausea",
+        "sentence": "His NAUSEA and vomiting resolved.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "PE",
+        "sentence": "He does have a history of PE's in the past, but his   signs and symptoms were not consistent with aortic dissection, PE, or   infectious etiologies.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "hairy cell leukemia",
+        "sentence": "Precise classification of this process cannot be definitively done on the  material available, but these findings would NOT support a diagnosis of  chronic lymphocytic leukemia or HAIRY CELL LEUKEMIA.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "Angiodysplasia in the cecum",
+        "sentence": "<<PROCEDUREIMAGES>>    COMPLICATIONS:  None    POSTOPERATIVE DIAGNOSIS(ES):  1) ANGIODYSPLASIA IN THE CECUM    2) Otherwise normal exam    PLAN:  1) Follow-up: primary MD PRN    REPEAT EXAM:  Colonoscopy in 7 - 10 year(s).",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "Fecal occult blood",
+        "sentence": "FECAL OCCULT BLOOD was negative.",
+        "gold": "negated",
+        "ours": "affirmed"
+      },
+      {
+        "condition": "Collapse",
+        "sentence": "S_O_H  Counters Report Type Record Type Subgroup Classifier  47,oTDCcOjI2m16 ECHO ECHO   E_O_H  [Report de-identified (Safe-harbor compliant) by De-ID v.6.14.02]      **INSTITUTION - **INSTITUTION Echocardiography Lab            Echocardiographic Report                            An Intersocietal Co",
+        "gold": "affirmed",
+        "ours": "negated"
+      },
+      {
+        "condition": "PELVIS:     NO FINDINGS TO SUGGEST FDG AVID MALIGNANCY",
+        "sentence": "PELVIS:     NO FINDINGS TO SUGGEST FDG AVID MALIGNANCY.",
+        "gold": "affirmed",
+        "ours": "negated"
+      }
+    ]
+  },
+  "mtsamples": {
+    "dataset": "MTSamples via huggingface.co/datasets/harishnair04/mtsamples",
+    "notes_used": 361,
+    "dropped": {
+      "no chief complaint / reason / HPI section": 1367,
+      "labels point to different destinations": 69,
+      "operative or procedure note": 29
+    },
+    "in_scope": {
+      "n": 155,
+      "correct": 84,
+      "accuracy": 0.542,
+      "detail": {
+        "correct_only": 71,
+        "missed": 61,
+        "correct_plus_other": 13,
+        "wrong_clinic": 10
+      }
+    },
+    "out_of_scope": {
+      "n": 206,
+      "correct": 172,
+      "accuracy": 0.835,
+      "detail": {
+        "correct_none": 172,
+        "wrong_clinic": 34
+      }
+    },
+    "per_specialty": {
+      "Allergy / Immunology": {
+        "n": 2,
+        "correct": 2,
+        "accuracy": 1.0,
+        "detail": {
+          "correct_none": 2
+        }
+      },
+      "Cardiovascular / Pulmonary": {
+        "n": 70,
+        "correct": 30,
+        "accuracy": 0.429,
+        "detail": {
+          "correct_only": 23,
+          "missed": 33,
+          "wrong_clinic": 7,
+          "correct_plus_other": 7
+        }
+      },
+      "Dermatology": {
+        "n": 11,
+        "correct": 10,
+        "accuracy": 0.909,
+        "detail": {
+          "correct_none": 10,
+          "wrong_clinic": 1
+        }
+      },
+      "ENT - Otolaryngology": {
+        "n": 13,
+        "correct": 13,
+        "accuracy": 1.0,
+        "detail": {
+          "correct_none": 13
+        }
+      },
+      "Endocrinology": {
+        "n": 7,
+        "correct": 5,
+        "accuracy": 0.714,
+        "detail": {
+          "correct_none": 5,
+          "wrong_clinic": 2
+        }
+      },
+      "Gastroenterology": {
+        "n": 35,
+        "correct": 29,
+        "accuracy": 0.829,
+        "detail": {
+          "correct_none": 29,
+          "wrong_clinic": 6
+        }
+      },
+      "Hematology - Oncology": {
+        "n": 33,
+        "correct": 28,
+        "accuracy": 0.848,
+        "detail": {
+          "correct_none": 28,
+          "wrong_clinic": 5
+        }
+      },
+      "Nephrology": {
+        "n": 18,
+        "correct": 13,
+        "accuracy": 0.722,
+        "detail": {
+          "correct_none": 13,
+          "wrong_clinic": 5
+        }
+      },
+      "Neurology": {
+        "n": 41,
+        "correct": 24,
+        "accuracy": 0.585,
+        "detail": {
+          "missed": 15,
+          "correct_only": 20,
+          "correct_plus_other": 4,
+          "wrong_clinic": 2
+        }
+      },
+      "Obstetrics / Gynecology": {
+        "n": 15,
+        "correct": 11,
+        "accuracy": 0.733,
+        "detail": {
+          "wrong_clinic": 4,
+          "correct_none": 11
+        }
+      },
+      "Ophthalmology": {
+        "n": 3,
+        "correct": 3,
+        "accuracy": 1.0,
+        "detail": {
+          "correct_none": 3
+        }
+      },
+      "Orthopedic": {
+        "n": 44,
+        "correct": 30,
+        "accuracy": 0.682,
+        "detail": {
+          "correct_only": 28,
+          "missed": 13,
+          "correct_plus_other": 2,
+          "wrong_clinic": 1
+        }
+      },
+      "Psychiatry / Psychology": {
+        "n": 35,
+        "correct": 29,
+        "accuracy": 0.829,
+        "detail": {
+          "correct_none": 29,
+          "wrong_clinic": 6
+        }
+      },
+      "Rheumatology": {
+        "n": 4,
+        "correct": 3,
+        "accuracy": 0.75,
+        "detail": {
+          "correct_none": 3,
+          "wrong_clinic": 1
+        }
+      },
+      "Urology": {
+        "n": 30,
+        "correct": 26,
+        "accuracy": 0.867,
+        "detail": {
+          "correct_none": 26,
+          "wrong_clinic": 4
+        }
+      }
+    },
+    "confusion": {
+      "Allergy / Immunology": {
+        "none": 2
+      },
+      "Urology": {
+        "none": 26,
+        "Red": 3,
+        "Green": 1
+      },
+      "Gastroenterology": {
+        "none": 29,
+        "Green": 3,
+        "Red": 2,
+        "Blue": 1
+      },
+      "Orthopedic": {
+        "Red": 28,
+        "none": 13,
+        "Blue,Red": 1,
+        "Green": 1,
+        "Green,Red": 1
+      },
+      "Cardiovascular / Pulmonary": {
+        "Blue": 23,
+        "none": 33,
+        "Red": 4,
+        "Blue,Red": 2,
+        "Blue,Green": 5,
+        "Green": 3
+      },
+      "Obstetrics / Gynecology": {
+        "Green": 2,
+        "none": 11,
+        "Blue": 1,
+        "Green,Red": 1
+      },
+      "Dermatology": {
+        "none": 10,
+        "Red": 1
+      },
+      "Neurology": {
+        "none": 15,
+        "Green": 20,
+        "Blue,Green": 1,
+        "Blue,Green,Red": 1,
+        "Green,Red": 2,
+        "Blue": 1,
+        "Red": 1
+      },
+      "Hematology - Oncology": {
+        "none": 28,
+        "Blue,Green": 1,
+        "Blue": 2,
+        "Green": 2
+      },
+      "Psychiatry / Psychology": {
+        "none": 29,
+        "Blue": 2,
+        "Red": 2,
+        "Green": 2
+      },
+      "Nephrology": {
+        "none": 13,
+        "Blue": 4,
+        "Blue,Red": 1
+      },
+      "Rheumatology": {
+        "none": 3,
+        "Red": 1
+      },
+      "Endocrinology": {
+        "none": 5,
+        "Blue": 2
+      },
+      "ENT - Otolaryngology": {
+        "none": 13
+      },
+      "Ophthalmology": {
+        "none": 3
+      }
+    },
+    "ed_routes_by_specialty": {
+      "Urology": 3,
+      "Psychiatry / Psychology": 1,
+      "Orthopedic": 1,
+      "Obstetrics / Gynecology": 2,
+      "Neurology": 3,
+      "Nephrology": 1,
+      "Cardiovascular / Pulmonary": 4
+    },
+    "split_counts": {
+      "test": {
+        "out_of_scope:correct_none": 79,
+        "out_of_scope:wrong_clinic": 22,
+        "Blue:correct_only": 11,
+        "Green:missed": 6,
+        "Blue:missed": 19,
+        "Red:correct_only": 14,
+        "Red:missed": 6,
+        "Green:correct_only": 10,
+        "Green:correct_plus_other": 2,
+        "Blue:wrong_clinic": 4,
+        "Blue:correct_plus_other": 2
+      },
+      "dev": {
+        "out_of_scope:correct_none": 93,
+        "out_of_scope:wrong_clinic": 12,
+        "Red:correct_only": 14,
+        "Blue:missed": 14,
+        "Green:missed": 9,
+        "Blue:correct_only": 12,
+        "Blue:wrong_clinic": 3,
+        "Blue:correct_plus_other": 5,
+        "Red:missed": 7,
+        "Red:correct_plus_other": 2,
+        "Red:wrong_clinic": 1,
+        "Green:correct_plus_other": 2,
+        "Green:correct_only": 10,
+        "Green:wrong_clinic": 2
+      }
+    },
+    "errors_sample": [
+      {
+        "specialty": "Urology",
+        "expected": "no clinic",
+        "got": [
+          "Green"
+        ],
+        "split": "dev",
+        "start": "HISTORY OF PRESENT ILLNESS: ,This is a 55-year-old female with a history of stroke, who presents today for followup of frequency and urgency with urge incontinence. This has been progressively worsening, and previously on VESIcare with no improvement. She cont"
+      },
+      {
+        "specialty": "Urology",
+        "expected": "no clinic",
+        "got": [
+          "ED",
+          "Red"
+        ],
+        "split": "dev",
+        "start": "CHIEF COMPLAINT: , Left flank pain and unable to urinate.,HISTORY: , The patient is a 46-year-old female who presented to the emergency room with left flank pain and difficulty urinating. Details are in the history and physical. She does have a vague history o"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "HISTORY OF PRESENT ILLNESS:, A 67-year-old gentleman who presented to the emergency room with chest pain, cough, hemoptysis, shortness of breath, and recent 30-pound weight loss. He had a CT scan done of the chest there which demonstrated bilateral hilar adeno"
+      },
+      {
+        "specialty": "Neurology",
+        "expected": "Green",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "REASON FOR VISIT: , The patient referred by Dr. X for evaluation of her possible tethered cord.,HISTORY OF PRESENT ILLNESS:, Briefly, she is a 14-year-old right handed female who is in 9th grade, who underwent a lipomyomeningocele repair at 3 days of age and t"
+      },
+      {
+        "specialty": "Neurology",
+        "expected": "Green",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "SUBJECTIVE: , This patient presents to the office today because of some problems with her right hand. It has been going tingling and getting numb periodically over several weeks. She just recently moved her keyboard down at work. She is hoping that will help. "
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "Red"
+        ],
+        "split": "dev",
+        "start": "SUBJECTIVE:, The patient returns to the Pulmonary Medicine Clinic for followup evaluation of interstitial disease secondary to lupus pneumonitis. She was last seen in the Pulmonary Medicine Clinic in January 2004. Since that time, her respiratory status has be"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "HISTORY OF PRESENT ILLNESS:, The patient is a 68-year-old man who returns for recheck. He has a history of ischemic cardiac disease, he did see Dr. XYZ in February 2004 and had a thallium treadmill test. He did walk for 8 minutes. The scan showed some mild inf"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "HISTORY OF PRESENT ILLNESS: , The patient is a 65-year-old female who underwent left upper lobectomy for stage IA non-small cell lung cancer. She returns for a routine surveillance visit.,She has undergone since her last visit an abdominopelvic CT, which shows"
+      },
+      {
+        "specialty": "Endocrinology",
+        "expected": "no clinic",
+        "got": [
+          "Blue"
+        ],
+        "split": "dev",
+        "start": "PROBLEM LIST:,1. Type 1 diabetes mellitus, insulin pump.,2. Hypertension.,3. Hyperlipidemia.,HISTORY OF PRESENT ILLNESS: , The patient is a 39-year-old woman returns for followup management of type 1 diabetes mellitus. Her last visit was approximately 4 months"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "Red"
+        ],
+        "split": "dev",
+        "start": "SUBJECTIVE: , Review of the medical record shows that the patient is a 97-year-old female patient who has been admitted and has been treated for community acquired pneumonia along with COPD exacerbation. The patient does have a longstanding history of COPD. Ho"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "HISTORY OF PRESENT ILLNESS: , The patient is a 61-year-old female who was treated with CyberKnife therapy to a right upper lobe stage IA non-small cell lung cancer. CyberKnife treatment was completed one month ago. She is now being seen for her first post-Cybe"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "SUBJECTIVE:, The patient is a 78-year-old female with the problem of essential hypertension. She has symptoms that suggested intracranial pathology, but so far work-up has been negative.,She is taking hydrochlorothiazide 25-mg once a day and K-Dur 10-mEq once "
+      },
+      {
+        "specialty": "Endocrinology",
+        "expected": "no clinic",
+        "got": [
+          "Blue"
+        ],
+        "split": "dev",
+        "start": "PROBLEM LIST:,1. Acquired hypothyroidism.,2. Papillary carcinoma of the thyroid gland, status post total thyroidectomy in 1992.,3. Diabetes mellitus.,4. Insomnia with sleep apnea.,HISTORY OF PRESENT ILLNESS: , This is a return visit to the endocrine clinic for"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "CHIEF COMPLAINT:, Rule out obstructive sleep apnea syndrome.,Sample Patient is a pleasant, 61-year-old, obese, African-American male with a past medical history significant for hypertension, who presents to the Outpatient Clinic with complaints of loud snoring"
+      },
+      {
+        "specialty": "Rheumatology",
+        "expected": "no clinic",
+        "got": [
+          "Red"
+        ],
+        "split": "dev",
+        "start": "CHIEF COMPLAINT:, This 26 year old male presents today for treatment of suspected rheumatoid arthritis. Associated signs and symptoms include aching, joint pain, and symmetrical joint swelling bilateral. Patient denies any previous history, related trauma or p"
+      },
+      {
+        "specialty": "Psychiatry / Psychology",
+        "expected": "no clinic",
+        "got": [
+          "Red"
+        ],
+        "split": "dev",
+        "start": "REASON FOR CONSULT:, Depression.,HPI:, The patient is an 87-year-old white female admitted for low back pain status post hip fracture sustained a few days before Thanksgiving in 2006. The patient was diagnosed and treated for a T9 compression fraction with ver"
+      },
+      {
+        "specialty": "Psychiatry / Psychology",
+        "expected": "no clinic",
+        "got": [
+          "Blue"
+        ],
+        "split": "dev",
+        "start": "REASON FOR CONSULT:, Anxiety.,CHIEF COMPLAINT:, \"I felt anxious yesterday.\",HPI:, A 69-year-old white female with a history of metastatic breast cancer, depression, anxiety, recent UTI, and obstructive uropathy, admitted to the ABCD Hospital on February 6, 200"
+      },
+      {
+        "specialty": "Psychiatry / Psychology",
+        "expected": "no clinic",
+        "got": [
+          "Green"
+        ],
+        "split": "dev",
+        "start": "IDENTIFYING DATA: ,Mr. T is a 45-year-old white male.,CHIEF COMPLAINT: , Mr. T presented with significant muscle tremor, constant headaches, excessive nervousness, poor concentration, and poor ability to focus. His confidence and self-esteem are significantly "
+      },
+      {
+        "specialty": "Orthopedic",
+        "expected": "Red",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "DIAGNOSIS: , Ankle sprain, left ankle.,HISTORY: , The patient is a 31-year-old female who was referred to Physical Therapy secondary to a fall on 10/03/08. The patient states that she tripped over her dog toy and fell with her left foot inverted. The patient s"
+      },
+      {
+        "specialty": "Orthopedic",
+        "expected": "Red",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "DIAGNOSIS: , Low back pain and degenerative lumbar disk.,HISTORY:, The patient is a 59-year-old female, who was referred to Physical Therapy, secondary to low back pain and degenerative disk disease. The patient states she has had a cauterization of some sort "
+      },
+      {
+        "specialty": "Orthopedic",
+        "expected": "Red",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "DIAGNOSIS:, Synovitis/anterior cruciate ligament tear of the left knee.,HISTORY: , The patient is a 52-year-old male, who was referred to Physical Therapy, secondary to left knee pain. The patient states that on 10/02/08, the patient fell in a grocery store. H"
+      },
+      {
+        "specialty": "Neurology",
+        "expected": "Green",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "ADMITTING DIAGNOSIS: , Encephalopathy related to normal-pressure hydrocephalus.,CHIEF COMPLAINT:, Diminished function secondary to above.,HISTORY: ,This pleasant gentleman was recently admitted to ABCD Medical Center and followed by the neurosurgical staff, in"
+      },
+      {
+        "specialty": "Orthopedic",
+        "expected": "Red",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "REASON FOR REFERRAL:, Evaluation for right L4 selective nerve root block.,CHIEF COMPLAINT:,"
+      },
+      {
+        "specialty": "Orthopedic",
+        "expected": "Red",
+        "got": [
+          "Green"
+        ],
+        "split": "dev",
+        "start": "Chief Complaint:, Back and hip pain.,History of Present Illness:, The patient is a 73 year old Caucasian male with a history of hypertension, end-stage renal disease secondary to reflux nephropathy / restriction of bladder neck requiring hemodialysis and event"
+      },
+      {
+        "specialty": "Orthopedic",
+        "expected": "Red",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "CHIEF COMPLAINT: , Chronic low back, left buttock and leg pain.,HISTORY OF PRESENT ILLNESS: , This is a pleasant 49-year-old gentleman post lumbar disc replacement from January 2005. Unfortunately, the surgery and interventional procedures have not been helpfu"
+      },
+      {
+        "specialty": "Orthopedic",
+        "expected": "Red",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "CHIEF COMPLAINT:, Decreased ability to perform daily living activities secondary to right knee surgery.,HISTORY OF PRESENT ILLNESS: , The patient is a 61-year-old white female status post right total knee replacement secondary to degenerative joint disease per"
+      },
+      {
+        "specialty": "Orthopedic",
+        "expected": "Red",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "PAST MEDICAL CONDITION:, None.,ALLERGIES:, None.,CURRENT MEDICATION:, Zyrtec and hydrocodone 7.5 mg one every 4 to 6 hours p.r.n. for pain.,CHIEF COMPLAINT: , Back injury with RLE radicular symptoms.,HISTORY OF PRESENT ILLNESS:, The patient is a 52-year-old ma"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "HISTORY OF PRESENT ILLNESS:, This 66-year-old white male was seen in my office on Month DD, YYYY. Patient was recently discharged from Doctors Hospital at Parkway after he was treated for pneumonia. Patient continues to have severe orthopnea, paroxysmal noctur"
+      },
+      {
+        "specialty": "Obstetrics / Gynecology",
+        "expected": "no clinic",
+        "got": [
+          "ED",
+          "Green"
+        ],
+        "split": "dev",
+        "start": "REASON FOR HOSPITALIZATION: ,Suspicious calcifications upper outer quadrant, left breast.,HISTORY OF PRESENT ILLNESS: , The patient is a 78-year-old woman who had undergone routine screening mammography on 06/04/08. That study disclosed the presence of punctat"
+      },
+      {
+        "specialty": "Neurology",
+        "expected": "Green",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "REASON FOR VISIT:, Mr. A is an 86-year-old man who returns for his first followup after shunt surgery.,HISTORY OF PRESENT ILLNESS: ,I have followed Mr. A since May 2008. He presented with eight to ten years of progressive gait impairment, cognitive impairment,"
+      },
+      {
+        "specialty": "Neurology",
+        "expected": "Green",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "REASON FOR VISIT: , This is a new patient evaluation for Mr. A. There is a malignant meningioma. He is referred by Dr. X.,HISTORY OF PRESENT ILLNESS: , He said he has had two surgeries in 07/06 followed by radiation and then again in 08/07. He then had a probl"
+      },
+      {
+        "specialty": "Neurology",
+        "expected": "Green",
+        "got": [
+          "Blue"
+        ],
+        "split": "dev",
+        "start": "HISTORY OF PRESENT ILLNESS: ,The patient comes in today because of feeling lightheaded and difficulty keeping his balance. He denies this as a spinning sensation that he had had in the past with vertigo. He just describes as feeling very lightheaded. It usuall"
+      },
+      {
+        "specialty": "Neurology",
+        "expected": "Green",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "CHIEF COMPLAINT:, Intractable epilepsy, here for video EEG.,HISTORY OF PRESENT ILLNESS: , The patient is a 9-year-old male who has history of global developmental delay and infantile spasms. Ultimately, imaging study shows an MRI with absent genu of the corpus"
+      },
+      {
+        "specialty": "Neurology",
+        "expected": "Green",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "HISTORY OF PRESENT ILLNESS: , The patient is a 61-year-old right-handed gentleman who presents for further evaluation of feet and hand cramps. He states that for the past six months he has experienced cramps in his feet and hands. He describes that the foot cr"
+      },
+      {
+        "specialty": "Neurology",
+        "expected": "Green",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "REASON FOR CONSULT: , Essential tremor and torticollis.,HISTORY OF PRESENT ILLNESS: , This is a 62-year-old right-handed now left-handed white female with tremor since 5th grade. She remembers that the tremors started in her right hand around that time subsequ"
+      },
+      {
+        "specialty": "Neurology",
+        "expected": "Green",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "REASON FOR CONSULTATION: ,Followup of seizures.,HISTORY OF PRESENT ILLNESS:, This is a 47-year-old African-American female, well known to the neurology service, who has been referred to me for the first time evaluation of her left temporal lobe epilepsy that w"
+      },
+      {
+        "specialty": "Neurology",
+        "expected": "Green",
+        "got": [
+          "Red"
+        ],
+        "split": "dev",
+        "start": "HISTORY OF PRESENT ILLNESS: ,The patient is a 58-year-old right-handed gentleman who presents for further evaluation of right arm pain. He states that a little less than a year ago he developed pain in his right arm. It is intermittent, but has persisted since"
+      },
+      {
+        "specialty": "Hematology - Oncology",
+        "expected": "no clinic",
+        "got": [
+          "Blue",
+          "Green"
+        ],
+        "split": "dev",
+        "start": "REASON FOR CONSULTATION:, New diagnosis of non-small cell lung cancer.,HISTORY OF PRESENT ILLNESS: , ABCD is a very nice 47-year-old gentleman without much past medical history who has now been diagnosed with a new non-small cell lung cancer stage IV metastati"
+      },
+      {
+        "specialty": "Hematology - Oncology",
+        "expected": "no clinic",
+        "got": [
+          "Blue"
+        ],
+        "split": "dev",
+        "start": "REASON FOR CONSULTATION:, Acute deep venous thrombosis, right lower extremity with bilateral pulmonary embolism, on intravenous heparin complicated with acute renal failure for evaluation.,HISTORY OF PRESENTING ILLNESS: ,Briefly, this is a 36-year-old robust C"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "CHIEF COMPLAINT:, The patient is a 49-year-old Caucasian male transported to the emergency room by his wife, complaining of shortness of breath.,HISTORY OF PRESENT ILLNESS:, The patient is known by the nursing staff here to have a long history of chronic obstr"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "HISTORY OF PRESENT ILLNESS: ,A 67-year-old male with COPD and history of bronchospasm, who presents with a 3-day history of increased cough, respiratory secretions, wheezings, and shortness of breath. He was seen by me in the office on the day of admission and"
+      },
+      {
+        "specialty": "Dermatology",
+        "expected": "no clinic",
+        "got": [
+          "Red"
+        ],
+        "split": "dev",
+        "start": "REASON FOR VISIT:, The patient presents for a followup for history of erythema nodosum.,HISTORY OF PRESENT ILLNESS: , This is a 25-year-old woman who is attending psychology classes. She was diagnosed with presumptive erythema nodosum in 2004 based on a biopsy"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "REASON FOR CONSULTATION:, Ventricular ectopy and coronary artery disease.,HISTORY OF PRESENT ILLNESS: ,I am seeing the patient upon the request of Dr. Y. The patient is a very well known to me. He is a 69-year-old gentleman with established history coronary ar"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "REASON FOR CONSULT: , Peripheral effusion on the CAT scan.,HISTORY OF PRESENT ILLNESS: , The patient is a 70-year-old Caucasian female with prior history of lung cancer, status post upper lobectomy. She was recently diagnosed with recurrent pneumonia and does "
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "REASON FOR CONSULTATION: , New murmur with bacteremia.,HISTORY OF PRESENT ILLNESS:, The patient is an 84-year-old female admitted with jaundice and a pancreatic mass who was noted to have a new murmur, bacteremia, and fever. The patient states that apart from "
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "HISTORY OF PRESENT ILLNESS: , The patient is a charming and delightful 46-year-old woman admitted with palpitations and presyncope.,The patient is active and a previously healthy young woman, who has had nine years of occasional palpitations. Symptoms occur th"
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "Green"
+        ],
+        "split": "dev",
+        "start": "REASON FOR CONSULTATION: , Atrial fibrillation and shortness of breath.,HISTORY OF PRESENTING ILLNESS: , The patient is an 81-year-old gentleman. The patient had shortness of breath over the last few days, progressively worse. Yesterday he had one episode and "
+      },
+      {
+        "specialty": "Cardiovascular / Pulmonary",
+        "expected": "Blue",
+        "got": [
+          "none"
+        ],
+        "split": "dev",
+        "start": "REASON FOR REFERRAL: , Cardiac evaluation and treatment in a patient who came in the hospital with abdominal pain.,HISTORY:, This is a 77-year-old white female patient whom I have known for the last about a year or so who has underlying multiple medical proble"
+      }
+    ],
+    "error_count": 105
+  },
+  "packets": {
+    "packets": 8,
+    "all_match": 8,
+    "detail": {
+      "packets/packet_01.pdf": {
+        "routes_match": true,
+        "urgency_match": true,
+        "next_step_match": true
+      },
+      "packets/packet_02.pdf": {
+        "routes_match": true,
+        "urgency_match": true,
+        "next_step_match": true
+      },
+      "packets/packet_03.pdf": {
+        "routes_match": true,
+        "urgency_match": true,
+        "next_step_match": true
+      },
+      "packets/packet_04.pdf": {
+        "routes_match": true,
+        "urgency_match": true,
+        "next_step_match": true
+      },
+      "packets/packet_05.pdf": {
+        "routes_match": true,
+        "urgency_match": true,
+        "next_step_match": true
+      },
+      "packets/packet_06.pdf": {
+        "routes_match": true,
+        "urgency_match": true,
+        "next_step_match": true
+      },
+      "tests/fixtures/unseen_back_pain.pdf": {
+        "routes_match": true,
+        "urgency_match": true,
+        "next_step_match": true
+      },
+      "tests/fixtures/unseen_tremor.pdf": {
+        "routes_match": true,
+        "urgency_match": true,
+        "next_step_match": true
+      }
+    }
+  }
+}

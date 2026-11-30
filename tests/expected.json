@@ -1,0 +1,18 @@
+{
+  "_comment": "Hand-reviewed triage for each packet. Destinations map to urgency; flags lists flag types that must appear.",
+  "packets/packet_01.pdf": {"urgency": "routine", "routes": {"Green": "routine"}, "next_step": "schedule",
+                            "flags": ["conflict", "stale"]},
+  "packets/packet_02.pdf": {"urgency": "emergent", "routes": {"ED": "emergent", "Blue": "urgent"}, "next_step": "call_now",
+                            "flags": ["stale"]},
+  "packets/packet_03.pdf": {"urgency": "urgent", "routes": {"Blue": "urgent", "Red": "routine"}, "next_step": "review",
+                            "flags": ["wrong_patient", "stale"]},
+  "packets/packet_04.pdf": {"urgency": "routine", "routes": {"Referrer": "routine"}, "next_step": "return", "flags": []},
+  "packets/packet_05.pdf": {"urgency": "urgent", "routes": {"Blue": "urgent", "Red": "urgent"}, "next_step": "review",
+                            "flags": []},
+  "packets/packet_06.pdf": {"urgency": "emergent", "routes": {"ED": "emergent", "Green": "urgent"}, "next_step": "call_now",
+                            "flags": ["inconsistent", "stale"]},
+  "tests/fixtures/unseen_back_pain.pdf": {"urgency": "emergent", "routes": {"ED": "emergent", "Red": "urgent"},
+                                          "next_step": "call_now", "flags": ["stale"]},
+  "tests/fixtures/unseen_tremor.pdf": {"urgency": "routine", "routes": {"Green": "routine"}, "next_step": "hold",
+                                       "flags": ["wrong_patient", "missing"]}
+}

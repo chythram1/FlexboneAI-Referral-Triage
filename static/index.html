@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referral Triage</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231b1b1b%22/%3E%3Crect x=%223%22 y=%229%22 width=%222.5%22 height=%224%22 fill=%22%23fff%22/%3E%3Crect x=%226.75%22 y=%226%22 width=%222.5%22 height=%227%22 fill=%22%23fff%22/%3E%3Crect x=%2210.5%22 y=%223%22 width=%222.5%22 height=%2210%22 fill=%22%23a3c4a8%22/%3E%3C/svg%3E">
+  <link rel="preload" href="/static/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side" id="queue" aria-label="Referral queue">
+      <div class="wordmark">REFERRAL TRIAGE</div>
+      <p class="side-label" id="queue-head">Patients, most urgent first</p>
+      <nav class="ptabs" id="queue-list"></nav>
+      <div class="drop" id="drop">Drop a faxed referral PDF here to triage it</div>
+      <p class="side-foot" id="status">Loading…</p>
+    </aside>
+    <div class="mainwrap">
+      <header class="topbar">
+        <span class="crumb" id="crumb">Referral queue</span>
+        <button class="btn btn-dark" id="add-btn" type="button">Add packet (PDF)</button>
+        <input type="file" id="file" accept="application/pdf" hidden>
+      </header>
+      <main class="work">
+        <section class="detail" id="detail" aria-live="polite">
+          <div class="card"><p class="empty">Pick a patient on the left to see where they go, why, and which page each fact came from.</p></div>
+        </section>
+        <aside class="viewer card" aria-label="Packet page">
+          <div class="vbar">
+            <span class="vtitle" id="vtitle">No page open</span>
+            <div class="vctl">
+              <button class="btn" id="vprev" type="button" aria-label="Previous page">Prev</button>
+              <button class="btn" id="vnext" type="button" aria-label="Next page">Next</button>
+              <button class="btn" id="vmode" type="button" aria-pressed="false">Show extracted text</button>
+            </div>
+          </div>
+          <div class="vbody" id="vbody"><p class="vempty">Click any page number to open the fax page here, with the quoted text highlighted.</p></div>
+        </aside>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
