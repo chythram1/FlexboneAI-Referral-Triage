@@ -136,3 +136,7 @@ I used Claude Code (Anthropic). After I took my own annotated notes and wrote my
 ## What I would not trust this system to decide on its own
 
 I wouldn't trust it to downgrade anyone or to clear a patient as safe, because it only sees what was faxed, and a packet that never mentions a red flag is not the same as a patient who doesn't have one. I also wouldn't let it make the final call on judgment cases like Thomas's fainting, where clinicians could reasonably choose the ED or urgent cardiology, or decide what to do about a medication that might be causing harm. Overall, I think the tool is useful for getting the dangerous referrals to the top of the pile with the evidence attached, but a clinician should own every emergent decision and every judgment call it flags.
+
+## Extra features
+I added a notes tab and a annotation tab where you can go in and highlight a part of the packet and add your notes to it! This would be useful if user accounts were added to the tool, but it is also good to help take notes!
+
