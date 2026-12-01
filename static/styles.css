@@ -388,3 +388,5 @@ mark.req { background: transparent; color: inherit; text-decoration: underline; 
 .faq .ans p { margin: 0 0 10px; }
 .faq .ans ul { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 6px; }
 .faq .ans b { font-weight: 500; color: var(--title); }
+.hpts { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; color: var(--graphite); max-width: 78ch; }
+.hpts b { font-weight: 500; color: var(--title); }
