@@ -54,6 +54,22 @@ def status():
         return {"llm": True, "model": "model unavailable"}
 
 
+@app.get("/api/how")
+def how():
+    """What the How it works tab shows from the code itself, so it can't drift from it."""
+    from triage.extract_rules import HISTORICAL, NEG_WORDS
+    from triage.pipeline import VERSION
+    from triage.vocab import CONCEPTS, OUT_OF_SCOPE
+    keys = ("label", "category", "specialty", "patterns", "require")
+    return {
+        "version": VERSION,
+        "concepts": {k: {f: v[f] for f in keys if f in v} for k, v in CONCEPTS.items()},
+        "out_of_scope": sorted(OUT_OF_SCOPE),
+        "neg_words": sorted(NEG_WORDS),
+        "historical": HISTORICAL.pattern,
+    }
+
+
 @app.get("/api/packets")
 def packets():
     return all_packets()
@@ -67,6 +83,22 @@ def packet(pid: str):
 @app.post("/api/packets/{pid}/rerun")
 def rerun(pid: str):
     return process(_packet_path(pid), force=True)
+
+
+@app.delete("/api/packets/{pid}")
+def delete_packet(pid: str):
+    """Remove a packet from the queue: its PDF, its saved results and its notes."""
+    import hashlib
+
+    from triage.pipeline import CACHE
+
+    path = _packet_path(pid)
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+    for f in CACHE.glob(f"{sha}-*.json"):
+        f.unlink(missing_ok=True)
+    (ROOT / "notes" / f"{pid}.json").unlink(missing_ok=True)
+    path.unlink()
+    return {"deleted": pid}
 
 
 @app.get("/api/packets/{pid}/pdf")

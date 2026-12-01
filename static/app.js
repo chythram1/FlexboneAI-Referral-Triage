@@ -31,7 +31,7 @@ const ICON_PATHS = {
 const icon = (k) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[k] || ICON_PATHS.overview}</svg>`;
 const VIEWS = [["overview", "Overview"], ["flags", "Flags"], ["pages", "Packet pages"], ["evidence", "Evidence"], ["notes", "Notes"], ["annotations", "Annotations"]];
 
-const state = { list: [], current: null, open: null, view: "overview", data: null, factById: {}, pdf: null, page: null, quote: null, textMode: false, factFilter: "used",
+const state = { mode: "packet", how: null, howId: null, howData: null, list: [], current: null, open: null, view: "overview", data: null, factById: {}, pdf: null, page: null, quote: null, textMode: false, factFilter: "used",
   notes: { notes: [], annotations: [] }, pending: null, editing: null };
 
 function meter(u, big) {
@@ -69,12 +69,13 @@ function renderQueue() {
   }).join("");
   document.querySelectorAll(".ptab-btn[data-id]").forEach((b) => b.addEventListener("click", () => {
     const id = b.dataset.id;
-    if (id === state.current) { state.open = state.open === id ? null : id; syncTabs(); return; }
+    if (id === state.current && state.mode === "packet") { state.open = state.open === id ? null : id; syncTabs(); return; }
     state.view = "overview";
     select(id);
   }));
   document.querySelectorAll(".subtab").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.pid !== state.current) { state.view = b.dataset.view; select(b.dataset.pid); return; }
+    if (state.mode !== "packet") setMode("packet");
     setView(b.dataset.view);
   }));
 }
@@ -84,8 +85,9 @@ function syncTabs() {
     const id = t.dataset.tab, open = id === state.open;
     t.classList.toggle("open", open);
     t.querySelector(".ptab-btn").setAttribute("aria-expanded", String(open));
-    t.querySelector(".ptab-btn").setAttribute("aria-current", String(id === state.current));
-    t.querySelectorAll(".subtab").forEach((s) => s.setAttribute("aria-current", String(open && s.dataset.view === state.view)));
+    const here = state.mode === "packet";
+    t.querySelector(".ptab-btn").setAttribute("aria-current", String(here && id === state.current));
+    t.querySelectorAll(".subtab").forEach((s) => s.setAttribute("aria-current", String(here && open && s.dataset.view === state.view)));
     t.querySelectorAll("[data-count]").forEach((c) => {
       const n = id === state.current ? state.notes[c.dataset.count].length : 0;
       c.textContent = n; c.hidden = !n;
@@ -109,6 +111,7 @@ async function loadQueue(selectId) {
 }
 
 async function select(id, rerun = false) {
+  setMode("packet");
   state.current = id;
   state.open = id;
   syncTabs();
@@ -160,7 +163,7 @@ const head = (title, aside = "", live = true) =>
 
 function renderDetail(animate) {
   const { data } = state;
-  if (!data) return;
+  if (!data || state.mode !== "packet") return;
   const d = data.decision;
   const pt = d.patient || {};
   const used = usedFactIds(d);
@@ -174,7 +177,8 @@ function renderDetail(animate) {
     <div class="phead">
       <div><h1 class="ptitle">${esc(pt.name || data.filename)}</h1>
         <div class="psub">${age.map((a) => `<span>${esc(a)}</span>`).join("")}</div></div>
-      <button class="btn" id="rerun" type="button">Re-run</button>
+      <div class="pbtns"><button class="btn" id="rerun" type="button">Re-run</button>
+        <button class="btn btn-danger" id="delete-patient" type="button">Delete patient</button></div>
     </div>
     <div class="pfrom"><span>Referred by <b>${esc(d.referrer || "unknown sender")}</b></span><span>Faxed <b>${esc(d.fax_datetime || "unknown")}</b></span><span>File <b>${esc(data.filename)}</b></span></div>`;
 
@@ -285,6 +289,7 @@ function renderDetail(animate) {
   if (animate) { void el.offsetWidth; el.classList.add("enter"); }
 
   $("#rerun").addEventListener("click", () => select(data.id, true));
+  $("#delete-patient").addEventListener("click", () => deletePatient(data));
   const form = $("#note-form");
   if (form) {
     const ta = $("#note-text");
@@ -294,6 +299,20 @@ function renderDetail(animate) {
   if (state.editing) { const t = document.querySelector(`[data-edit-text="${state.editing}"]`); t?.focus(); t?.setSelectionRange(t.value.length, t.value.length); }
   document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => { state.factFilter = b.dataset.filter; renderDetail(false); }));
   if (state.page) markActive(state.page, state.quote);
+}
+
+async function deletePatient(data) {
+  const name = data.decision.patient?.name || data.filename;
+  if (!confirm(`Delete ${name}? This removes ${data.filename}, its saved results and its notes from this computer. It can't be undone.`)) return;
+  const res = await fetch(`/api/packets/${encodeURIComponent(data.id)}`, { method: "DELETE" });
+  if (!res.ok) { alert("Could not delete this patient."); return; }
+  if (state.howId === data.id) state.howId = null;
+  state.current = state.open = null;
+  state.data = null;
+  $("#vbody").innerHTML = `<p class="vempty">Click any page number to open the fax page here, with the quoted text highlighted.</p>`;
+  $("#vtitle").textContent = "No page open";
+  await loadQueue();
+  if (!state.list.length) $("#detail").innerHTML = `<div class="card"><p class="empty">No patients left. Drop a referral PDF on the left to add one.</p></div>`;
 }
 
 // ---------------- notes and annotations ----------------
@@ -360,7 +379,7 @@ $("#detail").addEventListener("click", async (e) => {
 // page links anywhere in the detail column
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-page]");
-  if (!b || !state.data) return;
+  if (!b || !state.data || state.mode !== "packet") return;
   showPage(Number(b.dataset.page), b.dataset.quote || null, b.dataset.ann || null);
 });
 
@@ -577,4 +596,267 @@ const q = $("#queue");
 ["dragleave", "drop"].forEach((ev) => q.addEventListener(ev, (e) => { e.preventDefault(); q.classList.remove("dragging"); }));
 q.addEventListener("drop", (e) => upload(e.dataTransfer.files[0]));
 
+// ---------------- how it works: one packet followed through the code ----------------
+const FAQ = [
+  ["Why did I use fixed rules instead of letting an AI model decide?", `
+    <p>I wanted every decision to be traceable. Each route points to the exact quote and page it came from, the rule that fired, the rubric step and the guideline behind it, so a coordinator can check the tool's work instead of trusting it. Fixed rules also give the same answer for the same packet every time, and they're easy to test, since each rule has short guideline cases that run in a second.</p>
+    <p>A model can be useful for finding facts the keyword lists miss, so that's the only job I gave it. Its facts go through the same rules, and a fact whose quote isn't on the page is never used.</p>`],
+  ["When could the fixed rules go wrong?", `
+    <ul>
+      <li><b>Wording the vocabulary doesn't know.</b> If a note describes a symptom in words none of the patterns in <code class="c">vocab.py</code> cover, the tool doesn't see it. Groq is there to catch some of these, and a packet with no recognized problem is held for a person instead of guessed.</li>
+      <li><b>Negation read too broadly.</b> The negation check looks for words like “no” or “not” up to 7 words before a match, so “No improvement in his chest pain” and “She does not know why the chest pain started” are both read as denied, even though the chest pain is real. I checked both sentences against the code. This is the mistake I worry about most, because it can hide a red flag.</li>
+      <li><b>Dates that are estimated.</b> “Last Tuesday” or “two days ago” is worked out from the note's date. If the note date is wrong, a TIA can fall outside the 48-hour window.</li>
+      <li><b>Fixed cutoffs.</b> The windows are set numbers. The TIA rule uses 48 hours, while the AHA uses 72, and the 12-month cutoff for old imaging is my own judgment.</li>
+      <li><b>Pages it can't read.</b> A scanned or handwritten page has no text, so it's flagged as unreadable and a person has to read it.</li>
+      <li><b>Name mismatches.</b> A page is excluded when its name or date of birth doesn't match the cover. A typo or a nickname on a real page could exclude it, but the tool flags it as another patient's page so a person sees it.</li>
+      <li><b>Keywords for other specialties.</b> Words like “abdominal pain” or “anxiety” in the reason for referral point to another specialty. They only send a packet back when no clinic route was found, but they can still be wrong.</li>
+    </ul>`],
+  ["What does the tool do when it isn't sure?", `
+    <p>It holds or flags instead of guessing. A packet with no destination is held for a person, a missing or unreadable page holds the next step, and anything that needs a clinician's eyes, like an emergency route or another patient's page, is marked for clinician review. Every flag has a severity, a plain message and the pages it's about.</p>`],
+  ["Can the Groq model change the decision?", `
+    <p>Only by adding facts. The model returns facts with an exact quote, and each quote is checked against the page it cites. A fact that fails the check is shown crossed out and isn't used, and a fact the keyword pass already found isn't added twice. The decision still comes from the same rules. On all 11 packets I tested, the result with the model matched the keyword-only result.</p>`],
+  ["How did I check that it works?", `
+    <ul>
+      <li><b>Negation:</b> on the NegEx corpus of 2,376 sentences from real clinical reports, the negation check scores an F1 of 0.955, compared to 0.931 for the NegEx reference.</li>
+      <li><b>Routing:</b> on the held-out half of MTSamples, 49 of 74 cardiology, orthopedic and neurology notes went to the right clinic, and 80 of 101 notes from other specialties were kept out of all three clinics.</li>
+      <li><b>Guideline cases:</b> 56 short cases taken from the guidelines test the edges of each rule, like a TIA from yesterday compared to nine days ago.</li>
+      <li><b>Packets:</b> the sample packets are checked against the answers I worked out by hand.</li>
+    </ul>
+    <p>None of this proves the urgency calls are right on real referrals, which is why a clinician review of a sample is my next step.</p>`],
+  ["How would I add a new symptom?", `
+    <p>I'd add an entry to <code class="c">CONCEPTS</code> in <code class="c">vocab.py</code> with a label, a category, a specialty and the regex patterns that find it. A concept with a specialty that shows up in the reason for referral already routes to that clinic through the <code class="c">ROUTE-</code> rules. If it's an emergency, it also needs its own rule in <code class="c">decide.py</code>, and I'd add a guideline case to the tests so the rule can't break silently later.</p>`],
+  ["Is patient information sent anywhere?", `
+    <p>Without a Groq key, everything runs on this computer. With a key, the packet's text is sent to Groq to extract facts. Notes and annotations are saved in the <code class="c">notes/</code> folder, which is kept out of git.</p>`],
+];
+
+function setMode(m) {
+  state.mode = m;
+  $(".work").classList.toggle("how", m === "how");
+  $("#how-btn").setAttribute("aria-current", String(m === "how"));
+  syncTabs();
+}
+
+async function openHow() {
+  setMode("how");
+  $("#crumb").textContent = "How the tool works";
+  if (!state.how) state.how = await fetch("/api/how").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  await loadHow(state.howId || state.current || state.list[0]?.id);
+}
+
+async function loadHow(id) {
+  state.howId = id;
+  if (!id) { $("#detail").innerHTML = `<div class="card"><p class="empty">Add a packet to see how it moves through the tool.</p></div>`; return; }
+  $("#detail").innerHTML = `<div class="card"><p class="empty">Loading…</p></div>`;
+  const data = state.data && state.data.id === id ? state.data
+    : await fetch(`/api/packets/${encodeURIComponent(id)}`).then((r) => (r.ok ? r.json() : null));
+  if (state.mode !== "how" || state.howId !== id) return;
+  state.howData = data;
+  renderHow();
+}
+
+// Python's patterns run as-is in JavaScript, so the page can show exactly which words matched.
+const reOf = (src, flags = "i") => { try { return new RegExp(src, flags); } catch { return null; } };
+function findMatch(sent, concept) {
+  const c = state.how?.concepts[concept];
+  for (const p of c?.patterns || []) {
+    const m = reOf(p)?.exec(sent);
+    if (m) return { s: m.index, e: m.index + m[0].length };
+  }
+  return null;
+}
+function lastHit(src, text) {
+  const g = reOf(src, "gi");
+  let m, last = null;
+  while (g && (m = g.exec(text))) { last = { s: m.index, e: m.index + m[0].length }; if (!m[0]) g.lastIndex++; }
+  return last;
+}
+function marked(sent, spans) {
+  let out = "", i = 0;
+  spans.filter((sp) => sp && Number.isInteger(sp.s)).sort((a, b) => a.s - b.s).forEach((sp) => {
+    if (sp.s < i) return;
+    out += esc(sent.slice(i, sp.s)) + `<mark class="${sp.cls}">${esc(sent.slice(sp.s, sp.e))}</mark>`;
+    i = sp.e;
+  });
+  return out + esc(sent.slice(i));
+}
+// a concept's "require" pattern, shown underlined next to the main match
+function reqSpan(sent, concept) {
+  const r = state.how?.concepts[concept]?.require?.[0];
+  const m = r && reOf(r)?.exec(sent);
+  return m ? { s: m.index, e: m.index + m[0].length, cls: "req" } : null;
+}
+const hitSpan = (src, text, cls) => { const h = lastHit(src, text); return h ? { ...h, cls } : null; };
+const trunc = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+
+function pickExample(facts, extra = () => true) {
+  const ok = facts.filter((f) => findMatch(f.quote, f.concept) && extra(f));
+  const short = ok.filter((f) => f.quote.length <= 220);
+  const f = bestFact(short.length ? short : ok);
+  return f ? { f, m: findMatch(f.quote, f.concept) } : null;
+}
+
+function vocabEntry(name) {
+  const c = state.how.concepts[name];
+  const pats = (c.patterns || []).map((p) => `        r"${trunc(p, 120)}",`).join("\n");
+  return [`CONCEPTS = {`, `    ...`, `    "${name}": {`, `        "label": "${c.label}",`, `        "category": "${c.category}",`,
+    c.specialty ? `        "specialty": "${c.specialty}",` : null, `        "patterns": [`, pats, `        ],`,
+    c.require ? `        "require": [r"${trunc(c.require[0], 80)}"],` : null, `    },`, `    ...`, `}`].filter((l) => l !== null).join("\n");
+}
+
+function factJson(f) {
+  const keep = ["id", "concept", "page", "section", "quote", "negated", "context", "event_date", "source", "verified"];
+  return "{\n" + keep.map((k) => `    "${k}": ${JSON.stringify(k === "quote" ? trunc(f[k], 70) : f[k])},`).join("\n") + "\n}";
+}
+
+const code = (s) => `<code class="c">${esc(s)}</code>`;
+const live = (title, inner) => `<div class="hlive"><div class="hlive-head">${esc(title)}</div>${inner}</div>`;
+const kv = (pairs) => `<div class="kv">${pairs.map(([n, t]) => `<span><b>${n}</b> ${esc(t)}</span>`).join("")}</div>`;
+const trace = (sentence, note) => `<div class="tline">${sentence}<small>${note}</small></div>`;
+
+function renderHow() {
+  const data = state.howData, how = state.how;
+  if (!data || !how) { $("#detail").innerHTML = `<div class="card"><p class="empty">Could not load the walkthrough.</p></div>`; return; }
+  const d = data.decision;
+  const pt = d.patient || {};
+  const used = usedFactIds(d);
+  const kw = data.facts.filter((f) => f.source === "rules" && !f.excluded);
+  const llm = data.facts.filter((f) => f.source === "llm");
+  const negSrc = `\\b(?:${how.neg_words.join("|")})\\b`;
+
+  const usedEx = pickExample(kw.filter((f) => used.has(f.id) && !f.negated));
+  const negEx = pickExample(kw.filter((f) => f.negated), (f) => lastHit(negSrc, f.quote.slice(0, findMatch(f.quote, f.concept).s)))
+    || pickExample(kw.filter((f) => f.negated));
+  const histEx = pickExample(kw.filter((f) => f.context === "history" && !f.negated), (f) => lastHit(how.historical, f.quote.slice(0, findMatch(f.quote, f.concept).s)))
+    || pickExample(kw.filter((f) => f.context === "history" && !f.negated));
+
+  const where = (f) => `Page ${f.page}${f.section ? `, ${esc(f.section)}` : ""}`;
+  const label = (f) => esc(state.how.concepts[f.concept]?.label || f.label);
+  const tiles = (extra) => `<div class="pmap tight">${data.pages.map((p) => `
+    <div class="ptile static ${extra && p.excluded ? "excluded" : ""}"><b>${p.num}</b><span>${esc(p.type_label)}</span>
+      <span>${esc(extra ? ({ match: "Matches patient", mismatch: "Other patient", unknown: "No patient header" }[p.identity] || "") : p.date || "Undated")}</span></div>`).join("")}</div>`;
+
+  const ctxCount = (c) => kw.filter((f) => f.context === c && !f.negated).length;
+  const concepts = Object.keys(how.concepts).length;
+
+  // which line of the next-step ladder applied
+  const act = d.next_step.action;
+  const hit = act === "call_now" ? 1 : act === "review" ? 3 : act === "return" ? 4 : act === "schedule" ? 5 : d.routes.length ? 2 : 0;
+  const ladder = [["No destination found", "Hold"], ["Any route to the ED", "Call now"], ["A page is missing or unreadable", "Hold"],
+    ["Something needs clinician review", "Review"], ["Only back to the referrer", "Return"], ["Otherwise", "Schedule"]];
+
+  const steps = [
+    {
+      title: "Upload and fingerprint the PDF", code: ["app.py  /api/upload", "pipeline.py  process()"],
+      text: `The PDF is saved to ${code("packets/")} and passed to ${code("process()")}, which takes a SHA-256 fingerprint of the file's bytes and looks for a saved result named after it. If one exists, the result shows instantly. If not, steps 2 to 8 run and the result is saved for next time. The file name also holds the mode and a logic version, so turning Groq on or changing a rule never shows a stale result.`,
+      live: live("This packet", `<p>Saved result: ${code(`cache/${data.sha}-${data.mode}-v${how.version}.json`)}</p>
+        ${kv([[data.mode === "rules" ? "Keyword matching" : "Keyword matching + Groq", "mode"]])}`),
+    },
+    {
+      title: "Read every page into structured text", code: ["pdf_reader.py  read_packet()", "parse_page()", "_parse_cover()"],
+      text: `pypdf pulls each page's text in layout mode, which keeps columns lined up the way the fax looks. ${code("parse_page()")} then fixes ligature characters (so a printed “Soﬁa” reads as Sofia), strips the fax footer, reads the ${code("PATIENT:")} and ${code("DOB:")} header with a regex, sorts the page into a type from its title, splits it into sections at every ALL-CAPS heading, and finds the page date. ${code("_parse_cover()")} reads the cover sheet for the sender, the patient, the stated page count and the priority box.`,
+      live: live("This packet", `<p>${data.page_count} pages read. Sent by ${esc(d.referrer || "an unknown sender")}, faxed ${esc(d.fax_datetime || "at an unknown time")}.</p>${tiles(false)}`),
+    },
+    {
+      title: "Match every sentence against vocab.py", code: ["extract_rules.py  extract()", "vocab.py  CONCEPTS"],
+      text: `Each section is split into sentences (lab, list and form pages go line by line). Every sentence is tested against every concept in ${code("CONCEPTS")}, a dictionary where the key is a concept name and the value holds its label, category, specialty and the regex ${code("patterns")} that find it. Some concepts also ${code("require")} a second pattern in the same sentence, so ${code("chest_pain_exertional")} needs an exertion word and a chest word together. Instructions like “call 911 if the pain returns” are skipped for symptoms. A few things have their own regex instead: heart rate and blood pressure numbers, lab rows marked H or L, and problems none of the clinics treat (${code("OUT_OF_SCOPE")}, only in reason-for-referral style sections).`,
+      figure: usedEx ? `<div class="fig2">
+          <div><p class="figcap">The vocab.py entry that matched</p><pre class="codeblk">${esc(vocabEntry(usedEx.f.concept))}</pre></div>
+          <div><p class="figcap">The sentence it matched, from this packet</p>${trace(marked(usedEx.f.quote, [{ ...usedEx.m, cls: "m" }, reqSpan(usedEx.f.quote, usedEx.f.concept)]),
+            `${where(usedEx.f)}. Highlighted: the words the pattern found.${reqSpan(usedEx.f.quote, usedEx.f.concept) ? " Underlined: the second pattern it requires." : ""}`)}</div>
+        </div>` : "",
+      live: live("This packet", kv([[concepts, "concepts in vocab.py"], [kw.length, "keyword facts found"], [new Set(kw.map((f) => f.concept)).size, "different concepts"],
+        [kw.filter((f) => f.concept === "other_specialty").length, "out-of-scope problems"]])),
+    },
+    {
+      title: "Read the words around each match", code: ["is_negated()", "is_historical()", "_context()"],
+      text: `A match isn't a finding yet. ${code("is_negated()")} looks back up to 7 words in the same clause for ${how.neg_words.map((w) => `“${esc(w)}”`).slice(0, 6).join(", ")} and similar words. A negation that opens a comma list covers the whole list, “Chest pain: No” counts too, and “but” or a new heading ends its reach. ${code("_context()")} then labels the fact: <b>history</b> if it's in a history section or follows “history of”, “s/p” or “prior”, <b>family</b> if it's about a relative, <b>plan</b> if it's in the plan, and <b>clinical</b> otherwise. Each match becomes a fact like the one below.`,
+      figure: `<div class="trace">
+          ${negEx ? trace(marked(negEx.f.quote, [{ ...negEx.m, cls: "m" }, hitSpan(negSrc, negEx.f.quote.slice(0, negEx.m.s), "neg")]),
+            `${where(negEx.f)}. <b>${label(negEx.f)}</b> is denied, so it's recorded as explicitly absent and can never trigger a rule.`) : ""}
+          ${histEx ? (() => { const t = hitSpan(how.historical, histEx.f.quote.slice(0, histEx.m.s), "hist");
+            return trace(marked(histEx.f.quote, [{ ...histEx.m, cls: "m" }, t]),
+              `${where(histEx.f)}. <b>${label(histEx.f)}</b> is past history ${t ? "because of the marked words" : `because it's in the ${esc(histEx.f.section || "history")} section`}, so it's kept as background, not a current problem.`); })() : ""}
+          ${usedEx ? `<div><p class="figcap">The fact saved for the match in step 3</p><pre class="codeblk">${esc(factJson(usedEx.f))}</pre></div>` : ""}
+        </div>`,
+      live: live("This packet", kv([[ctxCount("clinical"), "current (clinical)"], [kw.filter((f) => f.negated).length, "explicitly absent"],
+        [ctxCount("history"), "past history"], [ctxCount("family"), "family history"], [ctxCount("plan"), "in the plan"]])),
+    },
+    {
+      title: "Ask the model for anything missed (optional)", code: ["extract_llm.py  extract()", "verify_quote()"],
+      text: `With a Groq key in ${code(".env")}, the packet text and the same concept list are sent to the model, which returns facts with an exact quote and page. ${code("verify_quote()")} checks that the quote is really on that page. If it isn't, the fact is shown crossed out and never used. ${code("process()")} only adds a model fact when the keyword pass didn't already find that concept on that page, so the rules in step 7 can't tell which extractor found a fact.`,
+      live: live("This packet", data.mode === "rules"
+        ? `<p>Off for this run, so only keyword facts were used. Add a Groq key to ${code(".env")} to turn it on.</p>`
+        : `${kv([[llm.length, "model facts added"], [llm.filter((f) => f.verified).length, "quotes found on the page"], [llm.filter((f) => !f.verified).length, "quotes not found"]])}<p class="small">${esc(data.extractor_status)}</p>`),
+    },
+    {
+      title: "Check the packet before any rule runs", code: ["decide.py  check_identity()", "check_packet()"],
+      text: `Every page's name and date of birth is compared with the patient on the cover. A page about someone else is excluded, along with every fact found on it. Then the packet itself is checked: fewer pages than the cover says, a page dated after the fax was sent, imaging more than a year old, no referral letter, and medication or allergy conflicts. Each problem becomes a flag (step 8).`,
+      live: live("This packet", `<p>Patient: <b>${esc(pt.name || "unknown")}</b>${pt.dob ? `, DOB ${esc(pt.dob)}` : ""}. The cover says ${data.fax.stated_pages ?? "nothing about how many"} pages, and ${data.page_count} arrived.</p>${tiles(true)}`),
+    },
+    {
+      title: "Apply the rubric rules", code: ["decide.py  apply_rules()", "active()", "route()"],
+      text: `Rules never read text. They ask ${code("active()")} for facts by concept name, and it only returns facts that are clinical, not negated, not on an excluded page, quote-checked, and recent enough (chest pain within 14 days, a TIA within 2). Emergency red flags run first and send the patient to the ED plus a follow-up clinic. The clinic rules then add Blue, Red or Green at urgent or routine, and a packet can get more than one. ${code("route()")} keeps the highest urgency for each destination and records the rule, rubric item and guideline. A problem none of the clinics treat goes back to the referrer.`,
+      live: live("This packet", d.rules_fired.length ? `<div class="mini">${d.rules_fired.map((r) => `
+        <div class="mrow">${code(r.rule)} ${chip(r.dest)} ${r.urgency ? `<span class="pill ${r.urgency}">${esc(cap(r.urgency))}</span>` : `<span class="pill out">Ruled out</span>`}
+          <span>${esc(r.text)}</span></div>`).join("")}</div>` : `<p>No rule fired, so a person needs to read this packet.</p>`),
+    },
+    {
+      title: "Pick the next step and sort the flags", code: ["decide.py  run()"],
+      text: `The overall urgency is the most urgent route, and if it's above what the referrer marked, it shows as an override. The next step is the first line below that applies. Flags are sorted Must resolve, then Check, then Note. The result is saved to the cache, and the queue re-sorts with the most urgent first, then by fax time.`,
+      figure: `<ol class="ladder">${ladder.map(([w, a], i) => `<li class="${i === hit ? "hit" : ""}"><span>${esc(w)}</span><span class="pill ${i === hit ? "emergent" : ""}">${esc(a)}</span></li>`).join("")}</ol>`,
+      live: live("This packet", `<p><b>${esc(d.next_step.title)}.</b> ${d.urgency ? `Urgency ${esc(d.urgency)}` : "No urgency"}${d.override ? ", raised above the referrer's" : ""}.
+          ${d.routes.map((r) => chip(r.dest)).join(" ")}</p>
+        ${d.flags.length ? `<div class="mini">${d.flags.slice(0, 6).map((f) => `<div class="mrow"><span class="pill ${f.severity}">${esc(SEV_NAME[f.severity])}</span>
+          <b>${esc(FLAG_NAME[f.type] || f.type)}</b><span>${esc(f.message)}</span></div>`).join("")}
+          ${d.flags.length > 6 ? `<p class="small">And ${d.flags.length - 6} more in the Flags tab.</p>` : ""}</div>` : `<p>No flags.</p>`}`),
+    },
+  ];
+
+  const map = [
+    ["pipeline.py", [1], "the PDF and its fingerprint"],
+    ["pdf_reader.py", [2], "pages with a type, date, patient and sections"],
+    ["extract_rules.py + vocab.py", [3, 4], "facts with a concept, quote, page, negated and context"],
+    ["extract_llm.py", [5], "more facts, each quote-checked"],
+    ["decide.py", [6, 7, 8], "routes, urgency, next step and flags"],
+  ];
+
+  $("#detail").innerHTML = `
+    <span class="eyebrow">How it works</span>
+    <div class="phead"><div><h1 class="ptitle">How a fax becomes a decision</h1>
+      <div class="psub"><span>Eight steps across five files. Pick a packet to see its real numbers at every step.</span></div></div></div>
+    <label class="how-pick">Follow this packet
+      <select id="how-select">${state.list.filter((p) => !p.error).map((p) => `<option value="${esc(p.id)}" ${p.id === data.id ? "selected" : ""}>${esc((p.patient && p.patient.name) || p.filename)}</option>`).join("")}</select>
+    </label>
+    <article class="card">${head("The path through the code", "5 files")}
+      <div class="cmap">${map.map(([file, nums, out]) => `
+        <div class="cmod"><span class="cfile">${esc(file)}</span>
+          ${nums.map((n) => `<button type="button" class="cstep" data-goto="${n}"><span>${n}</span>${esc(steps[n - 1].title)}</button>`).join("")}
+          <span class="cout">Hands on: ${esc(out)}</span></div>`).join("")}
+      </div></article>
+    <div class="rail">${steps.map((st, i) => `
+      <section class="hstep" id="how-step-${i + 1}"><span class="hnum">${i + 1}</span>
+        <article class="card hbody">
+          <h2 class="htitle">${esc(st.title)}</h2>
+          <div class="hcode">${st.code.map(code).join("")}</div>
+          <p class="htext">${st.text}</p>
+          ${st.figure || ""}
+          ${st.live}
+        </article></section>`).join("")}
+    </div>
+    <article class="card faq">${head("Frequently asked questions", `${FAQ.length} questions`)}
+      ${FAQ.map(([q, ans]) => `<details><summary>${esc(q)}</summary><div class="ans">${ans}</div></details>`).join("")}
+    </article>`;
+  const el = $("#detail");
+  el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter");
+  el.scrollTop = 0;
+  $("#how-select").addEventListener("change", (e) => loadHow(e.target.value));
+  // scroll only the detail column, so the page itself never shifts
+  el.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => {
+    const t = $(`#how-step-${b.dataset.goto}`);
+    el.scrollTo({ top: t.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 8,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }));
+}
+
+$("#how-btn").addEventListener("click", openHow);
 loadQueue();
