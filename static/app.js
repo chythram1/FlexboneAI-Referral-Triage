@@ -796,7 +796,27 @@ function renderHow() {
     {
       title: "Apply the rubric rules", code: ["decide.py  apply_rules()", "active()", "route()"],
       text: `Each rule asks for the facts it needs and keeps only ones that are current, not denied, and recent enough.`,
-      points: [`Emergency rules run first, like chest pain within 14 days or a TIA within 48 hours, and send the patient to the ED.`, `Clinic rules add Blue, Red or Green, at urgent or routine. A packet can go to more than one.`, `A problem none of the clinics treat goes back to the referrer.`],
+      points: [`Emergency rules run first, like chest pain within 14 days or a TIA within 2 days (48 hours), and send the patient to the ED.`, `Clinic rules add Blue, Red or Green, at urgent or routine. A packet can go to more than one.`, `A problem none of the clinics treat goes back to the referrer.`],
+      figure: `<div class="walkbox">
+          <p class="figcap">Example: what decide.py does with “Sudden right arm weakness yesterday.”</p>
+          <ol class="walk">
+            <li><b>Get the usable facts.</b> The rule asks for every weakness, speech change or TIA mention, and drops any that are denied, past history, family history or on another patient's page.
+              <pre class="codeblk">deficits = self.active("neuro_deficit", "stroke_tia")</pre></li>
+            <li><b>Is it a sudden event?</b> It looks for words like “sudden”, “transient”, “could not” or “resolved” in the quote. Without them, the patient goes to Green Clinic at urgent and the time check is skipped.
+              <pre class="codeblk">acute = [f for f in deficits if re.search(r"sudden|transient|could not|resolved", f["quote"])]</pre></li>
+            <li><b>How long ago?</b> It counts the days from the event date to the fax date. “Yesterday” was already turned into a real date in step 3.
+              <pre class="codeblk">days = _days(when, fax_date)</pre></li>
+            <li><b>Route it.</b> Within 2 days, the patient goes to the ED now and Green Clinic books the follow-up. Older than that, it's Green Clinic at urgent with a clinician review flag.
+              <pre class="codeblk">if days <= 2:
+    self.route("ED", "emergent", "ED-TIA", ...)
+    self.route("Green", "urgent", "ED-TIA", ...)
+else:
+    self.route("Green", "urgent", "NEURO-DEFICIT", ...)</pre></li>
+            <li><b>Save the evidence.</b> ${code("route()")} records the destination, urgency, rule name, rubric item, guideline and fact IDs, which is how the app links the decision back to the quote on its page.</li>
+            <li><b>Next step.</b> Because there's an ED route, step 8 picks “Call the patient and referrer now”.</li>
+          </ol>
+          <div class="callout"><b>What is the TIA window?</b> A TIA (transient ischemic attack) is a “mini stroke”: sudden weakness, face droop or slurred speech that goes away on its own. The stroke risk is highest in the first few days, so a recent TIA is an emergency even if the patient feels fine. The window is how recent it has to be to go to the ED. This tool uses 2 days (48 hours), counted in calendar days because most notes only give a date. The AHA guideline uses 72 hours, which is a known gap I left visible.</div>
+        </div>`,
       live: live("This packet", d.rules_fired.length ? `<div class="mini">${d.rules_fired.map((r) => `
         <div class="mrow">${code(r.rule)} ${chip(r.dest)} ${r.urgency ? `<span class="pill ${r.urgency}">${esc(cap(r.urgency))}</span>` : `<span class="pill out">Ruled out</span>`}
           <span>${esc(r.text)}</span></div>`).join("")}</div>` : `<p>No rule fired, so a person needs to read this packet.</p>`),
