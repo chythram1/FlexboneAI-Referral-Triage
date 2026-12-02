@@ -26,7 +26,7 @@ To run the tests and the evaluation:
 
 ## Demo video
 
-[Link to the 90 second to 2 minute video, viewable by anyone with the link]
+[[Link to the 90 second to 2 minute video, viewable by anyone with the link]](https://drive.google.com/file/d/1SFN_T09E8AUO_SVJgJ50UiYaZcLDyzDS/view?usp=sharing)
 
 ## How I thought through this
 
